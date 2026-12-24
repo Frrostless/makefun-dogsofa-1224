@@ -12,7 +12,10 @@ def main() -> int:
     here = Path(__file__).resolve().parent
     folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     folder.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(here / "artifact.jpg", folder / "entry.png")
+    source = here / "artifact.jpg"
+    if not 0 < source.stat().st_size <= 1024 * 1024:
+        raise ValueError("image must be within the 1 MiB gate")
+    shutil.copyfile(source, folder / "entry.png")
     print("wrote entry.png (1024x1024 jpeg)")
     return 0
 
